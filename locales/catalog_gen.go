@@ -6462,6 +6462,98 @@ func (msgs Messages) SettingTerminalEnvHint() string {
 	return Catalog.Format(msgs.locale, "settingTerminalEnvHint", nil)
 }
 
+// SettingTerminalCursorStyle says "Cursor Style"
+// in the language the app shows.
+//
+// The name of the terminal cursor shape setting.
+func SettingTerminalCursorStyle() string { return In(i18n.Locale()).SettingTerminalCursorStyle() }
+
+// SettingTerminalCursorStyle says "Cursor Style"
+// in the language of msgs.
+//
+// The name of the terminal cursor shape setting.
+func (msgs Messages) SettingTerminalCursorStyle() string {
+	return Catalog.Format(msgs.locale, "settingTerminalCursorStyle", nil)
+}
+
+// SettingTerminalCursorStyleHint says "The shape of the terminal's cursor: block, bar or underline."
+// in the language the app shows.
+//
+// Explains the available shapes of the terminal cursor.
+func SettingTerminalCursorStyleHint() string {
+	return In(i18n.Locale()).SettingTerminalCursorStyleHint()
+}
+
+// SettingTerminalCursorStyleHint says "The shape of the terminal's cursor: block, bar or underline."
+// in the language of msgs.
+//
+// Explains the available shapes of the terminal cursor.
+func (msgs Messages) SettingTerminalCursorStyleHint() string {
+	return Catalog.Format(msgs.locale, "settingTerminalCursorStyleHint", nil)
+}
+
+// SettingTerminalCursorBlink says "Cursor Blinking"
+// in the language the app shows.
+//
+// The name of the terminal cursor blinking setting.
+func SettingTerminalCursorBlink() string { return In(i18n.Locale()).SettingTerminalCursorBlink() }
+
+// SettingTerminalCursorBlink says "Cursor Blinking"
+// in the language of msgs.
+//
+// The name of the terminal cursor blinking setting.
+func (msgs Messages) SettingTerminalCursorBlink() string {
+	return Catalog.Format(msgs.locale, "settingTerminalCursorBlink", nil)
+}
+
+// SettingTerminalCursorBlinkHint says "Whether the terminal's cursor blinks."
+// in the language the app shows.
+//
+// Explains whether the terminal cursor blinks.
+func SettingTerminalCursorBlinkHint() string {
+	return In(i18n.Locale()).SettingTerminalCursorBlinkHint()
+}
+
+// SettingTerminalCursorBlinkHint says "Whether the terminal's cursor blinks."
+// in the language of msgs.
+//
+// Explains whether the terminal cursor blinks.
+func (msgs Messages) SettingTerminalCursorBlinkHint() string {
+	return Catalog.Format(msgs.locale, "settingTerminalCursorBlinkHint", nil)
+}
+
+// SettingTerminalCursorColor says "Cursor Color"
+// in the language the app shows.
+//
+// The name of the terminal cursor color setting.
+func SettingTerminalCursorColor() string { return In(i18n.Locale()).SettingTerminalCursorColor() }
+
+// SettingTerminalCursorColor says "Cursor Color"
+// in the language of msgs.
+//
+// The name of the terminal cursor color setting.
+func (msgs Messages) SettingTerminalCursorColor() string {
+	return Catalog.Format(msgs.locale, "settingTerminalCursorColor", nil)
+}
+
+// SettingTerminalCursorColorHint says "The color of the terminal's cursor, as a hex color; empty follows the theme accent."
+// in the language the app shows.
+//
+// Explains how to set the terminal cursor color, and that an empty value
+// follows the theme accent.
+func SettingTerminalCursorColorHint() string {
+	return In(i18n.Locale()).SettingTerminalCursorColorHint()
+}
+
+// SettingTerminalCursorColorHint says "The color of the terminal's cursor, as a hex color; empty follows the theme accent."
+// in the language of msgs.
+//
+// Explains how to set the terminal cursor color, and that an empty value
+// follows the theme accent.
+func (msgs Messages) SettingTerminalCursorColorHint() string {
+	return Catalog.Format(msgs.locale, "settingTerminalCursorColorHint", nil)
+}
+
 // SettingNetworkProxy says "Network Proxy"
 // in the language the app shows.
 //

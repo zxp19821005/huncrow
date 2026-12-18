@@ -224,6 +224,9 @@ var settingTexts = map[string][2]func() string{
 	"terminal.shell":                {locales.SettingTerminalShell, locales.SettingTerminalShellHint},
 	"terminal.fontSize":             {locales.SettingTerminalFontSize, locales.SettingTerminalFontSizeHint},
 	"terminal.env":                  {locales.SettingTerminalEnv, locales.SettingTerminalEnvHint},
+	"terminal.cursorStyle":          {locales.SettingTerminalCursorStyle, locales.SettingTerminalCursorStyleHint},
+	"terminal.cursorBlink":          {locales.SettingTerminalCursorBlink, locales.SettingTerminalCursorBlinkHint},
+	"terminal.cursorColor":          {locales.SettingTerminalCursorColor, locales.SettingTerminalCursorColorHint},
 	"network.proxy":                 {locales.SettingNetworkProxy, locales.SettingNetworkProxyHint},
 	"lsp.servers":                   {locales.SettingLspServers, locales.SettingLspServersHint},
 	"lsp.enabled":                   {locales.SettingLspEnabled, locales.SettingLspEnabledHint},
@@ -314,6 +317,12 @@ func enumLabel(key, value string) string {
 	case "editor.cursorShape=block":
 		return locales.SettingEditorCursorBlock()
 	case "editor.cursorShape=underline":
+		return locales.SettingEditorCursorUnderline()
+	case "terminal.cursorStyle=bar":
+		return locales.SettingEditorCursorBar()
+	case "terminal.cursorStyle=block":
+		return locales.SettingEditorCursorBlock()
+	case "terminal.cursorStyle=underline":
 		return locales.SettingEditorCursorUnderline()
 	case "markdown.openMode=edit":
 		return locales.ActionMarkdownEdit()
@@ -1399,6 +1408,8 @@ func boolSetting(s *settings.Settings, key string) *bool {
 		return &s.EditorFormatOnSave
 	case "editor.builtinSnippets":
 		return &s.EditorBuiltinSnippets
+	case "terminal.cursorBlink":
+		return &s.TerminalCursorBlink
 	case "markdown.openOutlineByDefault":
 		return &s.MarkdownOpenOutline
 	case "files.trimTrailingWhitespace":
@@ -1477,6 +1488,10 @@ func stringSetting(s *settings.Settings, key string) *string {
 		return &s.GitSubmoduleUpdate
 	case "terminal.shell":
 		return &s.TerminalShell
+	case "terminal.cursorStyle":
+		return &s.TerminalCursorStyle
+	case "terminal.cursorColor":
+		return &s.TerminalCursorColor
 	case "update.checkInterval":
 		return &s.UpdateCheckInterval
 	case "ai.panelSide":

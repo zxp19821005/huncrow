@@ -2058,6 +2058,30 @@
   "@settingTerminalEnvHint": {
     "description": "Explains where terminal environment variables apply, how workspace overrides work, and the syntax for referencing an inherited variable."
   },
+  "settingTerminalCursorStyle": "Cursor Style",
+  "@settingTerminalCursorStyle": {
+    "description": "The name of the terminal cursor shape setting."
+  },
+  "settingTerminalCursorStyleHint": "The shape of the terminal's cursor: block, bar or underline.",
+  "@settingTerminalCursorStyleHint": {
+    "description": "Explains the available shapes of the terminal cursor."
+  },
+  "settingTerminalCursorBlink": "Cursor Blinking",
+  "@settingTerminalCursorBlink": {
+    "description": "The name of the terminal cursor blinking setting."
+  },
+  "settingTerminalCursorBlinkHint": "Whether the terminal's cursor blinks.",
+  "@settingTerminalCursorBlinkHint": {
+    "description": "Explains whether the terminal cursor blinks."
+  },
+  "settingTerminalCursorColor": "Cursor Color",
+  "@settingTerminalCursorColor": {
+    "description": "The name of the terminal cursor color setting."
+  },
+  "settingTerminalCursorColorHint": "The color of the terminal's cursor, as a hex color; empty follows the theme accent.",
+  "@settingTerminalCursorColorHint": {
+    "description": "Explains how to set the terminal cursor color, and that an empty value follows the theme accent."
+  },
   "settingNetworkProxy": "Network Proxy",
   "@settingNetworkProxy": {
     "description": "The name of the application's network proxy setting."

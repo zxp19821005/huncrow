@@ -116,6 +116,9 @@ var fields = [...]settingField{
 	field("terminal.shell", func(s *Settings) *string { return &s.TerminalShell }, nil),
 	field("terminal.fontSize", func(s *Settings) *float32 { return &s.TerminalFontSize }, validateFontSize),
 	field("terminal.env", func(s *Settings) *map[string]string { return &s.TerminalEnv }, validateTerminalEnv),
+	enumField("terminal.cursorStyle", func(s *Settings) *string { return &s.TerminalCursorStyle }, "block", "bar", "underline"),
+	field("terminal.cursorBlink", func(s *Settings) *bool { return &s.TerminalCursorBlink }, nil),
+	field("terminal.cursorColor", func(s *Settings) *string { return &s.TerminalCursorColor }, validateTerminalCursorColor),
 	{
 		key: proxyKey,
 		decode: func(s *Settings, raw []byte) error {
@@ -259,6 +262,26 @@ func validateTerminalEnv(value map[string]string, _ []byte) error {
 		}
 		if strings.ContainsRune(entry, '\x00') {
 			return errors.New("expected environment variable values without NUL")
+		}
+	}
+	return nil
+}
+
+// validateTerminalCursorColor accepts an empty color, meaning the theme's
+// accent, and otherwise a #rgb, #rgba, #rrggbb or #rrggbbaa hex color.
+func validateTerminalCursorColor(value string, _ []byte) error {
+	if value == "" {
+		return nil
+	}
+	hex := strings.TrimPrefix(strings.TrimSpace(value), "#")
+	switch len(hex) {
+	case 3, 4, 6, 8:
+	default:
+		return errors.New("expected an empty value or a hex color like #rrggbb")
+	}
+	for _, c := range hex {
+		if !strings.ContainsRune("0123456789abcdefABCDEF", c) {
+			return errors.New("expected an empty value or a hex color like #rrggbb")
 		}
 	}
 	return nil

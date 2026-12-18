@@ -75,6 +75,7 @@ type themeState struct {
 	cachedEditorPal   theme.Palette
 	cachedEditor      [3]*editor.Theme
 	cachedTerminalPal theme.Palette
+	cachedTerminalCur string
 	cachedTerminal    *terminal.Theme
 	syncedTermVer     uint64
 
@@ -350,16 +351,25 @@ func (w *Workbench) editorThemeForMode(p *theme.Palette, mode theme.UnnecessaryT
 	return w.themes.cachedEditor[mode]
 }
 
-// terminalTheme returns a cached *terminal.Theme matching palette p.
+// terminalTheme returns a cached *terminal.Theme matching palette p, with
+// the terminal's cursor in the color terminal.cursorColor names, or in the
+// theme's accent when it names none.
 func (w *Workbench) terminalTheme(p *theme.Palette) *terminal.Theme {
 	if p == nil {
 		p = w.currentPalette()
 	}
-	if w.themes.cachedTerminal != nil && w.themes.cachedTerminalPal == *p {
+	cursorColor := w.set.TerminalCursorColor
+	if w.themes.cachedTerminal != nil && w.themes.cachedTerminalPal == *p && w.themes.cachedTerminalCur == cursorColor {
 		return w.themes.cachedTerminal
 	}
 	w.themes.cachedTerminalPal = *p
+	w.themes.cachedTerminalCur = cursorColor
 	w.themes.cachedTerminal = theme.Terminal(p)
+	if cursorColor != "" {
+		if c, ok := colortheme.ParseHex(cursorColor); ok {
+			w.themes.cachedTerminal.Cursor = ui.Color{R: c.R, G: c.G, B: c.B, A: c.A}
+		}
+	}
 	return w.themes.cachedTerminal
 }
 

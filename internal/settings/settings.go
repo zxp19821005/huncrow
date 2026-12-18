@@ -167,6 +167,9 @@ type Settings struct {
 	TerminalShell            string
 	TerminalFontSize         float32
 	TerminalEnv              map[string]string
+	TerminalCursorStyle      string
+	TerminalCursorBlink      bool
+	TerminalCursorColor      string
 	Proxy                    ProxyConfig
 	LSPServers               map[string]LSPServer
 	LSPEnabled               bool
@@ -248,6 +251,8 @@ func Defaults() Settings {
 		GitHostingKind:           map[string]string{},
 		TerminalFontSize:         13,
 		TerminalEnv:              map[string]string{},
+		TerminalCursorStyle:      "underline",
+		TerminalCursorBlink:      true,
 		Proxy:                    defaultProxy(),
 		LSPServers:               map[string]LSPServer{},
 		LSPEnabled:               true,

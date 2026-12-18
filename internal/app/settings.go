@@ -545,6 +545,16 @@ func (w *Workbench) settingsChanged(old, s settings.Settings) {
 	if s.TerminalFontSize != old.TerminalFontSize {
 		w.setTerminalFont()
 	}
+	if s.TerminalCursorColor != old.TerminalCursorColor {
+		// The cursor color lives in the terminal theme, which the terminals
+		// pick up without being rebuilt.
+		w.syncTerminalThemes(w.currentPalette())
+	}
+	if s.TerminalCursorStyle != old.TerminalCursorStyle || s.TerminalCursorBlink != old.TerminalCursorBlink {
+		// The cursor's shape and blinking are set when a terminal is created,
+		// so the open ones have to be recreated to show the new ones.
+		w.restartTerminalsForCursor()
+	}
 	if s.TerminalShell != old.TerminalShell && (w.term.shellsLoaded || w.term.shellsLoading) {
 		w.detectTermShells()
 	}

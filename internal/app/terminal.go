@@ -268,6 +268,8 @@ func (w *Workbench) newTerminalCommand(dir, title string, command, env []string)
 	o := terminal.Options{
 		Dir:              dir,
 		Font:             w.termFont(),
+		Cursor:           w.termCursorStyle(),
+		NoBlink:          !w.set.TerminalCursorBlink,
 		Theme:            initTheme,
 		DarkTheme:        initTheme,
 		NoExitMessage:    true,
@@ -368,6 +370,18 @@ func (w *Workbench) termFont() terminal.Font {
 		size = theme.FontCode
 	}
 	return terminal.Font{Family: theme.TerminalFont, Size: size}
+}
+
+// termCursorStyle maps terminal.cursorStyle to the terminal's cursor shape.
+func (w *Workbench) termCursorStyle() terminal.CursorStyle {
+	switch w.set.TerminalCursorStyle {
+	case "block":
+		return terminal.CursorBlock
+	case "bar":
+		return terminal.CursorBar
+	default:
+		return terminal.CursorUnderline
+	}
 }
 
 type terminalEnvironment struct {
@@ -537,6 +551,8 @@ func (w *Workbench) startTerminal(s *termSession, check func() error) {
 	o := terminal.Options{
 		Dir:              env.dir,
 		Font:             w.termFont(),
+		Cursor:           w.termCursorStyle(),
+		NoBlink:          !w.set.TerminalCursorBlink,
 		Theme:            initTheme,
 		DarkTheme:        initTheme,
 		ShellIntegration: true,
@@ -743,6 +759,8 @@ func (w *Workbench) startRemoteTerminal(s *termSession, check func() error) {
 	}
 	o := terminal.Options{
 		Font:             w.termFont(),
+		Cursor:           w.termCursorStyle(),
+		NoBlink:          !w.set.TerminalCursorBlink,
 		Theme:            initTheme,
 		DarkTheme:        initTheme,
 		NoExitMessage:    true,
@@ -1270,6 +1288,42 @@ func (w *Workbench) maybeAutoStartTerminal() {
 	}
 	w.newTerminalSession(w.ws.Root(), true)
 	w.term.focus = false
+}
+
+// restartTerminalsForCursor recreates the open terminal sessions so that the
+// new cursor's shape and blinking take effect. The terminals' shape and
+// blinking are fixed when a terminal is created, and the terminal emulator
+// offers no way to change them while it runs.
+//
+// The sessions' directories and shells are kept, and the one that was active
+// stays active. The programs running in the terminals do not survive this.
+func (w *Workbench) restartTerminalsForCursor() {
+	t := &w.term
+	sessions := slices.Clone(t.sessions)
+	if len(sessions) == 0 {
+		return
+	}
+	type kept struct {
+		dir      string
+		override string
+	}
+	keep := make([]kept, 0, len(sessions))
+	for _, s := range sessions {
+		keep = append(keep, kept{dir: s.dir, override: s.shellOverride})
+		s.closeHandle(false)
+	}
+	t.sessions, t.active, t.focus, t.rename = nil, 0, false, nil
+	w.termHasFocus = false
+	active := 0
+	for i, k := range keep {
+		s := w.startNewTerminalSession(k.dir, k.override, false)
+		if sessions[i].id == t.active {
+			active = s.id
+		}
+	}
+	if active != 0 {
+		t.active = active
+	}
 }
 
 // clearSession clears session id's screen.
