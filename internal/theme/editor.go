@@ -43,7 +43,7 @@ func Editor(p *Palette) *editor.Theme {
 		editor.TokenOperator:    s.Punct,
 		editor.TokenPunctuation: s.Punct,
 		editor.TokenProperty:    s.Field,
-		editor.TokenVariable:    p.Text,
+		editor.TokenVariable:    s.Field,
 		editor.TokenTag:         s.Keyword,
 		editor.TokenAttribute:   s.Type,
 		editor.TokenMeta:        s.Comment,
