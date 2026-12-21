@@ -130,6 +130,7 @@ type Settings struct {
 	EditorWordWrapColumn     int // Zero follows the viewport width.
 	EditorRenderWhitespace   string
 	EditorCursorShape        string
+	EditorCursorColor        string
 	EditorIndentGuides       bool
 	EditorScrollPastEnd      bool
 	EditorMinimap            bool
@@ -170,6 +171,9 @@ type Settings struct {
 	TerminalCursorStyle      string
 	TerminalCursorBlink      bool
 	TerminalCursorColor      string
+	// TerminalCopyOnSelect copies what the pointer selects in the
+	// terminal to the clipboard as the selection ends.
+	TerminalCopyOnSelect bool
 	Proxy                    ProxyConfig
 	LSPServers               map[string]LSPServer
 	LSPEnabled               bool
@@ -253,6 +257,7 @@ func Defaults() Settings {
 		TerminalEnv:              map[string]string{},
 		TerminalCursorStyle:      "underline",
 		TerminalCursorBlink:      true,
+		TerminalCopyOnSelect:     true,
 		Proxy:                    defaultProxy(),
 		LSPServers:               map[string]LSPServer{},
 		LSPEnabled:               true,

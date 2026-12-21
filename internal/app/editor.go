@@ -839,17 +839,7 @@ func (w *Workbench) configure(t *docTab, p *theme.Palette) {
 	st.Theme = w.editorThemeFor(p, st.Buffer)
 	if st.RenderFindBar == nil {
 		st.RenderFindBar = func(c *ui.Context, bar ui.Element, f *editor.FindBar) {
-			t.findBarSeen = true
-			bar.Bind(&t.findBarHandle)
-			if !t.findBarWasOpen {
-				t.findBarWasOpen = true
-				w.cancelVimPromptForTab(t)
-				if t.vim != nil {
-					t.vim.clearTransientMessage()
-				}
-				w.pendingFocus = t.findBarHandle
-			}
-			editor.DefaultFindBar(c, bar, f)
+			w.renderFindBar(c, bar, f, t, w.currentPalette())
 		}
 	}
 	w.syncEditorDiagBackgrounds(t, p)

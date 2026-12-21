@@ -194,6 +194,46 @@
   "@filesEmptyHint": {
     "description": "The hint under the empty files view."
   },
+  "findBarFind": "Find",
+  "@findBarFind": {
+    "description": "The placeholder of the query field of the editor's find bar."
+  },
+  "findBarReplace": "Replace",
+  "@findBarReplace": {
+    "description": "The placeholder of the replacement field of the editor's find bar, and the label of the button that replaces one match."
+  },
+  "findBarReplaceAll": "Replace All",
+  "@findBarReplaceAll": {
+    "description": "The label of the button that replaces every match of the editor's find bar."
+  },
+  "findBarMatchCase": "Match Case",
+  "@findBarMatchCase": {
+    "description": "The tooltip of the button that makes the editor's find bar match the case of the query."
+  },
+  "findBarMatchWholeWord": "Match Whole Word",
+  "@findBarMatchWholeWord": {
+    "description": "The tooltip of the button that makes the editor's find bar match whole words only."
+  },
+  "findBarUseRegexp": "Use Regular Expression",
+  "@findBarUseRegexp": {
+    "description": "The tooltip of the button that makes the editor's find bar take the query as a regular expression."
+  },
+  "findBarInSelection": "Find in Selection",
+  "@findBarInSelection": {
+    "description": "The tooltip of the button that makes the editor's find bar look only in the selection."
+  },
+  "findBarPreviousMatch": "Previous Match",
+  "@findBarPreviousMatch": {
+    "description": "The tooltip of the button that goes to the match before the one selected."
+  },
+  "findBarNextMatch": "Next Match",
+  "@findBarNextMatch": {
+    "description": "The tooltip of the button that goes to the match after the one selected."
+  },
+  "findBarClose": "Close",
+  "@findBarClose": {
+    "description": "The tooltip of the button that closes the editor's find bar."
+  },
   "searchEmptyTitle": "Search the project",
   "@searchEmptyTitle": {
     "description": "The search view before a search."
@@ -2081,6 +2121,34 @@
   "settingTerminalCursorColorHint": "The color of the terminal's cursor, as a hex color; empty follows the theme accent.",
   "@settingTerminalCursorColorHint": {
     "description": "Explains how to set the terminal cursor color, and that an empty value follows the theme accent."
+  },
+  "settingTerminalCopyOnSelect": "Copy on Select",
+  "@settingTerminalCopyOnSelect": {
+    "description": "The name of the terminal copy on select setting."
+  },
+  "settingTerminalCopyOnSelectHint": "Copies what the pointer selects in the terminal to the clipboard as the selection ends.",
+  "@settingTerminalCopyOnSelectHint": {
+    "description": "Explains that a selection in the terminal is copied to the clipboard as it ends."
+  },
+  "settingEditorCursorColor": "Cursor Color",
+  "@settingEditorCursorColor": {
+    "description": "The name of the editor cursor color setting."
+  },
+  "settingEditorCursorColorHint": "The color of the editor's cursor, as a hex color; empty follows the theme accent.",
+  "@settingEditorCursorColorHint": {
+    "description": "Explains how to set the editor cursor color, and that an empty value follows the theme accent."
+  },
+  "settingColorFollowTheme": "Follow the theme",
+  "@settingColorFollowTheme": {
+    "description": "The color setting entry that leaves the color to the theme."
+  },
+  "settingColorCustom": "Custom color",
+  "@settingColorCustom": {
+    "description": "The label of the field taking a color of one's own."
+  },
+  "settingColorPickerTitle": "Choose a color",
+  "@settingColorPickerTitle": {
+    "description": "The name of the color picker."
   },
   "settingNetworkProxy": "Network Proxy",
   "@settingNetworkProxy": {

@@ -555,6 +555,11 @@ func (w *Workbench) settingsChanged(old, s settings.Settings) {
 		// so the open ones have to be recreated to show the new ones.
 		w.restartTerminalsForCursor()
 	}
+	if s.TerminalCopyOnSelect != old.TerminalCopyOnSelect {
+		// Where a selection is copied to is set when a terminal is created,
+		// but the open ones take the new one without being recreated.
+		w.applyTerminalCopyOnSelect()
+	}
 	if s.TerminalShell != old.TerminalShell && (w.term.shellsLoaded || w.term.shellsLoading) {
 		w.detectTermShells()
 	}

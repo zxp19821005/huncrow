@@ -227,6 +227,8 @@ var settingTexts = map[string][2]func() string{
 	"terminal.cursorStyle":          {locales.SettingTerminalCursorStyle, locales.SettingTerminalCursorStyleHint},
 	"terminal.cursorBlink":          {locales.SettingTerminalCursorBlink, locales.SettingTerminalCursorBlinkHint},
 	"terminal.cursorColor":          {locales.SettingTerminalCursorColor, locales.SettingTerminalCursorColorHint},
+	"terminal.copyOnSelect":          {locales.SettingTerminalCopyOnSelect, locales.SettingTerminalCopyOnSelectHint},
+	"editor.cursorColor":            {locales.SettingEditorCursorColor, locales.SettingEditorCursorColorHint},
 	"network.proxy":                 {locales.SettingNetworkProxy, locales.SettingNetworkProxyHint},
 	"lsp.servers":                   {locales.SettingLspServers, locales.SettingLspServersHint},
 	"lsp.enabled":                   {locales.SettingLspEnabled, locales.SettingLspEnabledHint},
@@ -409,6 +411,8 @@ type settingsPage struct {
 
 	aiCommit        aiCommitSettingsState
 	gitCommitPrompt gitCommitPromptState
+	// colorPicker is the state of the color settings' pickers.
+	colorPicker colorPicker
 }
 
 func (w *Workbench) settingsMenuID(base string) string {
@@ -1032,6 +1036,10 @@ func (w *Workbench) settingControl(c *ui.Context, p *theme.Palette, k settings.K
 		return
 	}
 	if str := stringSetting(s, k.Key); str != nil {
+		if k.Key == "terminal.cursorColor" || k.Key == "editor.cursorColor" {
+			w.colorPickerControl(c.Key("ctl"), p, k.Key, str)
+			return
+		}
 		if len(k.Enum) > 0 && len(k.Enum) <= 3 {
 			sel := max(slices.Index(k.Enum, *str), 0)
 			var pills []Pill
@@ -1410,6 +1418,8 @@ func boolSetting(s *settings.Settings, key string) *bool {
 		return &s.EditorBuiltinSnippets
 	case "terminal.cursorBlink":
 		return &s.TerminalCursorBlink
+	case "terminal.copyOnSelect":
+		return &s.TerminalCopyOnSelect
 	case "markdown.openOutlineByDefault":
 		return &s.MarkdownOpenOutline
 	case "files.trimTrailingWhitespace":
@@ -1492,6 +1502,8 @@ func stringSetting(s *settings.Settings, key string) *string {
 		return &s.TerminalCursorStyle
 	case "terminal.cursorColor":
 		return &s.TerminalCursorColor
+	case "editor.cursorColor":
+		return &s.EditorCursorColor
 	case "update.checkInterval":
 		return &s.UpdateCheckInterval
 	case "ai.panelSide":

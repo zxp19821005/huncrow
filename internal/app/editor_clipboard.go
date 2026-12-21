@@ -106,6 +106,8 @@ func (w *Workbench) runEditorCommand(t *docTab, cmd editor.Command) bool {
 		}
 	case editor.Find, editor.FindReplace:
 		t.focusEditor = false
+		// The replace command gives the focus to the replacement field.
+		t.findBarFocusReplace = cmd == editor.FindReplace
 		if w.focusGroupPending == t.group+1 {
 			w.focusGroupPending = 0
 		}

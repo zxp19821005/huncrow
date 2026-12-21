@@ -287,6 +287,7 @@ func (w *Workbench) newTerminalCommand(dir, title string, command, env []string)
 		OnExit: func(code int) { w.updateLive(func() { w.termExited(s, code) }) },
 		OnKey:  func(mods ui.Modifiers, key ui.Key) bool { return w.termKey(s, mods, key) },
 	}
+	w.termCopyOptions(&o)
 	if needsConPTYControls() {
 		o = w.withConPTYControls(s, o)
 	}
@@ -370,6 +371,34 @@ func (w *Workbench) termFont() terminal.Font {
 		size = theme.FontCode
 	}
 	return terminal.Font{Family: theme.TerminalFont, Size: size}
+}
+
+// termCopyOptions makes the terminal copy what the pointer selects to the
+// clipboard as the selection ends, as Ghostty does, and shows the menu of
+// the terminal on a secondary click.
+func (w *Workbench) termCopyOptions(o *terminal.Options) {
+	o.CopyOnSelect = w.termCopyOnSelect()
+	o.RightClick = terminal.RightClickContextMenu
+}
+
+// termCopyOnSelect is where a selection of the terminal is copied to as it
+// ends: the clipboard, when the setting says so, nowhere else.
+func (w *Workbench) termCopyOnSelect() terminal.CopyOnSelect {
+	if w.set.TerminalCopyOnSelect {
+		return terminal.CopyOnSelectClipboard
+	}
+	return terminal.CopyOnSelectNone
+}
+
+// applyTerminalCopyOnSelect tells the terminals that are open where a
+// selection is copied to as it ends.
+func (w *Workbench) applyTerminalCopyOnSelect() {
+	mode := w.termCopyOnSelect()
+	for _, s := range w.term.sessions {
+		if s.term != nil {
+			s.term.SetCopyOnSelect(mode)
+		}
+	}
 }
 
 // termCursorStyle maps terminal.cursorStyle to the terminal's cursor shape.
@@ -571,6 +600,7 @@ func (w *Workbench) startTerminal(s *termSession, check func() error) {
 		OnExit: func(code int) { w.updateLive(func() { w.termExited(s, code) }) },
 		OnKey:  func(mods ui.Modifiers, key ui.Key) bool { return w.termKey(s, mods, key) },
 	}
+	w.termCopyOptions(&o)
 	if needsConPTYControls() {
 		o = w.withConPTYControls(s, o)
 	}
@@ -778,6 +808,7 @@ func (w *Workbench) startRemoteTerminal(s *termSession, check func() error) {
 		OnExit: func(code int) { w.updateLive(func() { w.termExited(s, code) }) },
 		OnKey:  func(mods ui.Modifiers, key ui.Key) bool { return w.termKey(s, mods, key) },
 	}
+	w.termCopyOptions(&o)
 	go func() {
 		defer cancelStart()
 		var wsEnv map[string]string

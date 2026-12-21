@@ -185,6 +185,9 @@ type docTab struct {
 	findBarHandle      ui.Handle
 	findBarSeen        bool
 	findBarWasOpen     bool
+	// findBarFocusReplace asks the find bar to give the focus to the
+	// replacement field, which the replace command sets.
+	findBarFocusReplace bool
 
 	// Per-tab cached document structure (Markdown headings or LSP symbols).
 	structure tabStructureState

@@ -80,7 +80,11 @@ func languageFor(filePath string) *editor.Language {
 	if isCMakePath(filePath) {
 		return cmakeLanguage()
 	}
-	return editor.LanguageFor(filePath)
+	lang := editor.LanguageFor(filePath)
+	if isShellLanguage(lang) {
+		return shellLanguage()
+	}
+	return lang
 }
 
 // languageForText matches editor.LanguageForText and also recognizes .ets
@@ -100,7 +104,11 @@ func languageForText(filePath, text string) *editor.Language {
 	if isCMakePath(filePath) {
 		return cmakeLanguage()
 	}
-	return editor.LanguageForText(filePath, text)
+	lang := editor.LanguageForText(filePath, text)
+	if isShellLanguage(lang) {
+		return shellLanguage()
+	}
+	return lang
 }
 
 // languageForDoc is the language of a document of filePath holding text:

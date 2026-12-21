@@ -3,11 +3,19 @@ package theme
 import (
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/editor"
+
+	"github.com/Licoy/huncrow/internal/colortheme"
 )
 
 // Editor returns the code editor's colors in p: the editor on the base,
 // the caret in the accent, and the syntax colors of the design system.
 func Editor(p *Palette) *editor.Theme {
+	return EditorWithCursor(p, "")
+}
+
+// EditorWithCursor returns Editor(p) with the caret in cursorColor, which
+// names no color when it is empty, leaving the caret in the theme's accent.
+func EditorWithCursor(p *Palette, cursorColor string) *editor.Theme {
 	s := p.Syntax
 	t := &editor.Theme{
 		Background:        p.Base,
@@ -29,6 +37,11 @@ func Editor(p *Palette) *editor.Theme {
 		Added:             p.Added,
 		Deleted:           p.Deleted,
 		Modified:          p.Modified,
+	}
+	if cursorColor != "" {
+		if c, ok := colortheme.ParseHex(cursorColor); ok {
+			t.Cursor = ui.Color{R: c.R, G: c.G, B: c.B, A: c.A}
+		}
 	}
 	for kind, c := range map[editor.TokenKind]ui.Color{
 		editor.TokenKeyword:     s.Keyword,
@@ -128,7 +141,14 @@ func DimTokenKind(kind editor.TokenKind, mode UnnecessaryTokenMode) editor.Token
 // for mode so unused code ranges render at reduced opacity while preserving
 // normal syntax tokens across light, dark, and custom palettes.
 func EditorWithUnnecessary(p *Palette, mode UnnecessaryTokenMode) *editor.Theme {
-	t := Editor(p)
+	return EditorWithUnnecessaryCursor(p, mode, "")
+}
+
+// EditorWithUnnecessaryCursor returns EditorWithUnnecessary(p, mode) with
+// the caret in cursorColor, which names no color when it is empty, leaving
+// the caret in the theme's accent.
+func EditorWithUnnecessaryCursor(p *Palette, mode UnnecessaryTokenMode, cursorColor string) *editor.Theme {
+	t := EditorWithCursor(p, cursorColor)
 	if mode == UnnecessaryTokensNone {
 		return t
 	}

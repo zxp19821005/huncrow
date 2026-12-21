@@ -72,6 +72,7 @@ var fields = [...]settingField{
 	field("editor.wordWrapColumn", func(s *Settings) *int { return &s.EditorWordWrapColumn }, validateWordWrapColumn),
 	enumField("editor.renderWhitespace", func(s *Settings) *string { return &s.EditorRenderWhitespace }, "selection", "none", "all", "trailing", "boundary"),
 	enumField("editor.cursorShape", func(s *Settings) *string { return &s.EditorCursorShape }, "bar", "block", "underline"),
+	field("editor.cursorColor", func(s *Settings) *string { return &s.EditorCursorColor }, validateTerminalCursorColor),
 	field("editor.indentGuides", func(s *Settings) *bool { return &s.EditorIndentGuides }, nil),
 	field("editor.scrollPastEnd", func(s *Settings) *bool { return &s.EditorScrollPastEnd }, nil),
 	field("editor.minimap", func(s *Settings) *bool { return &s.EditorMinimap }, nil),
@@ -119,6 +120,7 @@ var fields = [...]settingField{
 	enumField("terminal.cursorStyle", func(s *Settings) *string { return &s.TerminalCursorStyle }, "block", "bar", "underline"),
 	field("terminal.cursorBlink", func(s *Settings) *bool { return &s.TerminalCursorBlink }, nil),
 	field("terminal.cursorColor", func(s *Settings) *string { return &s.TerminalCursorColor }, validateTerminalCursorColor),
+	field("terminal.copyOnSelect", func(s *Settings) *bool { return &s.TerminalCopyOnSelect }, nil),
 	{
 		key: proxyKey,
 		decode: func(s *Settings, raw []byte) error {

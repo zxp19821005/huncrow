@@ -73,6 +73,7 @@ type themeState struct {
 
 	// Cached widget themes keyed by palette value for pointer stability on idle frames.
 	cachedEditorPal   theme.Palette
+	cachedEditorCur   string
 	cachedEditor      [3]*editor.Theme
 	cachedTerminalPal theme.Palette
 	cachedTerminalCur string
@@ -338,15 +339,17 @@ func (w *Workbench) editorThemeForMode(p *theme.Palette, mode theme.UnnecessaryT
 	if p == nil {
 		p = w.currentPalette()
 	}
-	if w.themes.cachedEditorPal != *p {
+	cursorColor := w.set.EditorCursorColor
+	if w.themes.cachedEditorPal != *p || w.themes.cachedEditorCur != cursorColor {
 		w.themes.cachedEditorPal = *p
+		w.themes.cachedEditorCur = cursorColor
 		w.themes.cachedEditor = [3]*editor.Theme{}
 	}
 	if int(mode) >= len(w.themes.cachedEditor) {
 		mode = theme.UnnecessaryTokensNone
 	}
 	if w.themes.cachedEditor[mode] == nil {
-		w.themes.cachedEditor[mode] = theme.EditorWithUnnecessary(p, mode)
+		w.themes.cachedEditor[mode] = theme.EditorWithUnnecessaryCursor(p, mode, cursorColor)
 	}
 	return w.themes.cachedEditor[mode]
 }

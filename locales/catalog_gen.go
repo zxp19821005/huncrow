@@ -884,6 +884,158 @@ func (msgs Messages) FilesEmptyHint() string {
 	return Catalog.Format(msgs.locale, "filesEmptyHint", nil)
 }
 
+// FindBarFind says "Find"
+// in the language the app shows.
+//
+// The placeholder of the query field of the editor's find bar.
+func FindBarFind() string { return In(i18n.Locale()).FindBarFind() }
+
+// FindBarFind says "Find"
+// in the language of msgs.
+//
+// The placeholder of the query field of the editor's find bar.
+func (msgs Messages) FindBarFind() string {
+	return Catalog.Format(msgs.locale, "findBarFind", nil)
+}
+
+// FindBarReplace says "Replace"
+// in the language the app shows.
+//
+// The placeholder of the replacement field of the editor's find bar, and
+// the label of the button that replaces one match.
+func FindBarReplace() string { return In(i18n.Locale()).FindBarReplace() }
+
+// FindBarReplace says "Replace"
+// in the language of msgs.
+//
+// The placeholder of the replacement field of the editor's find bar, and
+// the label of the button that replaces one match.
+func (msgs Messages) FindBarReplace() string {
+	return Catalog.Format(msgs.locale, "findBarReplace", nil)
+}
+
+// FindBarReplaceAll says "Replace All"
+// in the language the app shows.
+//
+// The label of the button that replaces every match of the editor's find
+// bar.
+func FindBarReplaceAll() string { return In(i18n.Locale()).FindBarReplaceAll() }
+
+// FindBarReplaceAll says "Replace All"
+// in the language of msgs.
+//
+// The label of the button that replaces every match of the editor's find
+// bar.
+func (msgs Messages) FindBarReplaceAll() string {
+	return Catalog.Format(msgs.locale, "findBarReplaceAll", nil)
+}
+
+// FindBarMatchCase says "Match Case"
+// in the language the app shows.
+//
+// The tooltip of the button that makes the editor's find bar match the case
+// of the query.
+func FindBarMatchCase() string { return In(i18n.Locale()).FindBarMatchCase() }
+
+// FindBarMatchCase says "Match Case"
+// in the language of msgs.
+//
+// The tooltip of the button that makes the editor's find bar match the case
+// of the query.
+func (msgs Messages) FindBarMatchCase() string {
+	return Catalog.Format(msgs.locale, "findBarMatchCase", nil)
+}
+
+// FindBarMatchWholeWord says "Match Whole Word"
+// in the language the app shows.
+//
+// The tooltip of the button that makes the editor's find bar match whole
+// words only.
+func FindBarMatchWholeWord() string { return In(i18n.Locale()).FindBarMatchWholeWord() }
+
+// FindBarMatchWholeWord says "Match Whole Word"
+// in the language of msgs.
+//
+// The tooltip of the button that makes the editor's find bar match whole
+// words only.
+func (msgs Messages) FindBarMatchWholeWord() string {
+	return Catalog.Format(msgs.locale, "findBarMatchWholeWord", nil)
+}
+
+// FindBarUseRegexp says "Use Regular Expression"
+// in the language the app shows.
+//
+// The tooltip of the button that makes the editor's find bar take the query
+// as a regular expression.
+func FindBarUseRegexp() string { return In(i18n.Locale()).FindBarUseRegexp() }
+
+// FindBarUseRegexp says "Use Regular Expression"
+// in the language of msgs.
+//
+// The tooltip of the button that makes the editor's find bar take the query
+// as a regular expression.
+func (msgs Messages) FindBarUseRegexp() string {
+	return Catalog.Format(msgs.locale, "findBarUseRegexp", nil)
+}
+
+// FindBarInSelection says "Find in Selection"
+// in the language the app shows.
+//
+// The tooltip of the button that makes the editor's find bar look only in
+// the selection.
+func FindBarInSelection() string { return In(i18n.Locale()).FindBarInSelection() }
+
+// FindBarInSelection says "Find in Selection"
+// in the language of msgs.
+//
+// The tooltip of the button that makes the editor's find bar look only in
+// the selection.
+func (msgs Messages) FindBarInSelection() string {
+	return Catalog.Format(msgs.locale, "findBarInSelection", nil)
+}
+
+// FindBarPreviousMatch says "Previous Match"
+// in the language the app shows.
+//
+// The tooltip of the button that goes to the match before the one selected.
+func FindBarPreviousMatch() string { return In(i18n.Locale()).FindBarPreviousMatch() }
+
+// FindBarPreviousMatch says "Previous Match"
+// in the language of msgs.
+//
+// The tooltip of the button that goes to the match before the one selected.
+func (msgs Messages) FindBarPreviousMatch() string {
+	return Catalog.Format(msgs.locale, "findBarPreviousMatch", nil)
+}
+
+// FindBarNextMatch says "Next Match"
+// in the language the app shows.
+//
+// The tooltip of the button that goes to the match after the one selected.
+func FindBarNextMatch() string { return In(i18n.Locale()).FindBarNextMatch() }
+
+// FindBarNextMatch says "Next Match"
+// in the language of msgs.
+//
+// The tooltip of the button that goes to the match after the one selected.
+func (msgs Messages) FindBarNextMatch() string {
+	return Catalog.Format(msgs.locale, "findBarNextMatch", nil)
+}
+
+// FindBarClose says "Close"
+// in the language the app shows.
+//
+// The tooltip of the button that closes the editor's find bar.
+func FindBarClose() string { return In(i18n.Locale()).FindBarClose() }
+
+// FindBarClose says "Close"
+// in the language of msgs.
+//
+// The tooltip of the button that closes the editor's find bar.
+func (msgs Messages) FindBarClose() string {
+	return Catalog.Format(msgs.locale, "findBarClose", nil)
+}
+
 // SearchEmptyTitle says "Search the project"
 // in the language the app shows.
 //
@@ -6552,6 +6704,110 @@ func SettingTerminalCursorColorHint() string {
 // follows the theme accent.
 func (msgs Messages) SettingTerminalCursorColorHint() string {
 	return Catalog.Format(msgs.locale, "settingTerminalCursorColorHint", nil)
+}
+
+// SettingTerminalCopyOnSelect says "Copy on Select"
+// in the language the app shows.
+//
+// The name of the terminal copy on select setting.
+func SettingTerminalCopyOnSelect() string { return In(i18n.Locale()).SettingTerminalCopyOnSelect() }
+
+// SettingTerminalCopyOnSelect says "Copy on Select"
+// in the language of msgs.
+//
+// The name of the terminal copy on select setting.
+func (msgs Messages) SettingTerminalCopyOnSelect() string {
+	return Catalog.Format(msgs.locale, "settingTerminalCopyOnSelect", nil)
+}
+
+// SettingTerminalCopyOnSelectHint says "Copies what the pointer selects in the terminal to the clipboard as the selection ends."
+// in the language the app shows.
+//
+// Explains that a selection in the terminal is copied to the clipboard as
+// it ends.
+func SettingTerminalCopyOnSelectHint() string {
+	return In(i18n.Locale()).SettingTerminalCopyOnSelectHint()
+}
+
+// SettingTerminalCopyOnSelectHint says "Copies what the pointer selects in the terminal to the clipboard as the selection ends."
+// in the language of msgs.
+//
+// Explains that a selection in the terminal is copied to the clipboard as
+// it ends.
+func (msgs Messages) SettingTerminalCopyOnSelectHint() string {
+	return Catalog.Format(msgs.locale, "settingTerminalCopyOnSelectHint", nil)
+}
+
+// SettingEditorCursorColor says "Cursor Color"
+// in the language the app shows.
+//
+// The name of the editor cursor color setting.
+func SettingEditorCursorColor() string { return In(i18n.Locale()).SettingEditorCursorColor() }
+
+// SettingEditorCursorColor says "Cursor Color"
+// in the language of msgs.
+//
+// The name of the editor cursor color setting.
+func (msgs Messages) SettingEditorCursorColor() string {
+	return Catalog.Format(msgs.locale, "settingEditorCursorColor", nil)
+}
+
+// SettingEditorCursorColorHint says "The color of the editor's cursor, as a hex color; empty follows the theme accent."
+// in the language the app shows.
+//
+// Explains how to set the editor cursor color, and that an empty value
+// follows the theme accent.
+func SettingEditorCursorColorHint() string { return In(i18n.Locale()).SettingEditorCursorColorHint() }
+
+// SettingEditorCursorColorHint says "The color of the editor's cursor, as a hex color; empty follows the theme accent."
+// in the language of msgs.
+//
+// Explains how to set the editor cursor color, and that an empty value
+// follows the theme accent.
+func (msgs Messages) SettingEditorCursorColorHint() string {
+	return Catalog.Format(msgs.locale, "settingEditorCursorColorHint", nil)
+}
+
+// SettingColorFollowTheme says "Follow the theme"
+// in the language the app shows.
+//
+// The color setting entry that leaves the color to the theme.
+func SettingColorFollowTheme() string { return In(i18n.Locale()).SettingColorFollowTheme() }
+
+// SettingColorFollowTheme says "Follow the theme"
+// in the language of msgs.
+//
+// The color setting entry that leaves the color to the theme.
+func (msgs Messages) SettingColorFollowTheme() string {
+	return Catalog.Format(msgs.locale, "settingColorFollowTheme", nil)
+}
+
+// SettingColorCustom says "Custom color"
+// in the language the app shows.
+//
+// The label of the field taking a color of one's own.
+func SettingColorCustom() string { return In(i18n.Locale()).SettingColorCustom() }
+
+// SettingColorCustom says "Custom color"
+// in the language of msgs.
+//
+// The label of the field taking a color of one's own.
+func (msgs Messages) SettingColorCustom() string {
+	return Catalog.Format(msgs.locale, "settingColorCustom", nil)
+}
+
+// SettingColorPickerTitle says "Choose a color"
+// in the language the app shows.
+//
+// The name of the color picker.
+func SettingColorPickerTitle() string { return In(i18n.Locale()).SettingColorPickerTitle() }
+
+// SettingColorPickerTitle says "Choose a color"
+// in the language of msgs.
+//
+// The name of the color picker.
+func (msgs Messages) SettingColorPickerTitle() string {
+	return Catalog.Format(msgs.locale, "settingColorPickerTitle", nil)
 }
 
 // SettingNetworkProxy says "Network Proxy"

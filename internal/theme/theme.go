@@ -602,6 +602,12 @@ const (
 	SettingLabelMin    float32 = 180
 	SettingControlMin  float32 = 160
 	SettingsSearchH    float32 = 30
+	// The color picker's panel and the swatches in it.
+	ColorPickerWidth float32 = 268
+	ColorSwatchSize  float32 = 26
+	// FindBarFieldWidth is how wide the query and the replacement fields
+	// of the editor's find bar are at most.
+	FindBarFieldWidth float32 = 260
 	// The settings search in the path bar, which is PathBarHeight tall.
 	SettingsBarSearchH       float32 = 22
 	SettingsBarSearchW       float32 = 240
