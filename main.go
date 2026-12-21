@@ -84,6 +84,7 @@ func main() {
 	if !mygo.App.RequestSingleInstanceLock() {
 		return
 	}
+	startProfiling()
 	version, err := appVersion()
 	if err != nil {
 		log.Fatal(err)
