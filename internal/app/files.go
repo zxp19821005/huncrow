@@ -805,6 +805,9 @@ func (w *Workbench) treeRow(c *ui.Context, p *theme.Palette, path string) {
 		}
 		selected := t.selection.Has(path)
 		style := resolveTreeRowStyle(p, e.IsDir, rowKind, w.git.treeIsIgnored(path), selected, dirty)
+		if !e.IsDir && style.textColor == p.Text {
+			style.textColor = fileTypeColor(p, e.Name, false)
+		}
 		errors := w.fileErrorCount(path)
 		if !e.IsDir && errors > 0 && !selected {
 			style.textColor = p.Deleted
@@ -833,7 +836,7 @@ func (w *Workbench) treeRow(c *ui.Context, p *theme.Palette, path string) {
 				Background(markColor(p, kind).Alpha(theme.TreeDotAlpha)).Label(locales.TreeHasChanges())
 		case mark.letter != "":
 			ui.Spacer(c)
-			ui.Text(c, mark.letter).Font(theme.CodeFont).FontSize(theme.FontLetter).TextColor(markColor(p, kind)).
+			ui.Text(c, treeMarkLetter(mark)).Font(theme.CodeFont).FontSize(theme.FontLetter).TextColor(markColor(p, kind)).
 				Width(theme.GitLetterWidth).TextAlign(ui.Center).Shrink(0).Label(markName(mark))
 		}
 	})

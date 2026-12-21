@@ -1575,14 +1575,24 @@ func (w *Workbench) tabContents(c *ui.Context, p *theme.Palette, t *docTab, grou
 		}
 	}
 	style := w.tabVisualStyle(p, t, on)
+	mark := w.git.treeFileMark(w.tabStatusPath(t))
+	kind := mark.kind
 	if style.errorCount > 0 {
 		tip += " · " + locales.StatusErrors(style.errorCount)
 		if on {
 			style.textColor = p.AccentText
 		}
 	}
+	if style.textColor == p.Text || style.textColor == p.Text2 {
+		if c := fileTypeColor(p, name, false); c != p.Text {
+			style.textColor = c
+		}
+	}
 	attachTooltip(c, p, b, tip, TooltipAuto)
 	b.Selected(on).Background(ui.Transparent)
+	if kind == markModified {
+		b.Background(p.ErrSoft)
+	}
 	if on {
 		b.BorderColor(p.Line)
 	}
@@ -1601,7 +1611,11 @@ func (w *Workbench) tabContents(c *ui.Context, p *theme.Palette, t *docTab, grou
 	// shows its dot instead until it is hovered or focused.
 	showClose := hovered || group.FocusWithin() || !t.dirty()
 	if hovered {
-		b.Background(p.Hover)
+		if kind == markModified {
+			b.Background(p.Deleted.Alpha(0.18))
+		} else {
+			b.Background(p.Hover)
+		}
 	}
 	// Tabs reorder by dragging within their group; pinned tabs stay ahead
 	// of the others (reorderTab).
@@ -1647,6 +1661,10 @@ func (w *Workbench) tabContents(c *ui.Context, p *theme.Palette, t *docTab, grou
 		}
 		if style.strikethrough {
 			title.Strikethrough()
+		}
+		if letter := treeMarkLetter(mark); letter != "" {
+			ui.Text(c, letter).Font(theme.CodeFont).FontSize(theme.FontLetter).TextColor(markColor(p, kind)).
+				Width(theme.GitLetterWidth).TextAlign(ui.Center).Shrink(0).Label(markName(mark))
 		}
 		if on && style.errorCount > 0 {
 			fileErrorIndicator(c, p, style.errorCount)
