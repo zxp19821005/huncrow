@@ -1691,7 +1691,7 @@ func (w *Workbench) tabContents(c *ui.Context, p *theme.Palette, t *docTab, grou
 			Build(c.Key("close-" + strconv.Itoa(t.id))).Absolute().Right(theme.Space5).
 			Top(theme.TabCloseOffset).OnClick(func() { w.closeTabs([]int{tabID}) })
 	}
-	w.contextMenu(b, func() []menuEntry { return w.tabContextMenuEntries(tabID) })
+	w.contextMenuFull(b, func() []menuEntry { return w.tabContextMenuEntries(tabID) })
 	if btn, ok := b.PressedButton(); ok && btn == 2 {
 		// The middle click leaves pinned tabs open.
 		if !t.sticky {

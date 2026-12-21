@@ -68,6 +68,7 @@ const menuVirtualListThreshold = 32
 type popupMenuState struct {
 	id              string
 	ctx             bool
+	ctxExpand       bool // context menu renders at full content height, no scrolling
 	openGen         uint64
 	passActivated   bool
 	x, y            float32
@@ -124,6 +125,7 @@ func (w *Workbench) openAnchoredMenu(id string, onClose func()) {
 	w.menu.passActivated = false
 	w.menu.id = id
 	w.menu.ctx = false
+	w.menu.ctxExpand = false
 	w.menu.entries = nil
 	w.menu.onClose = onClose
 	w.menu.subIdx = -1
@@ -151,6 +153,17 @@ func (w *Workbench) openAnchoredMenu(id string, onClose func()) {
 }
 
 func (w *Workbench) openContextMenu(x, y float32, entries []menuEntry) {
+	w.openContextMenuMode(x, y, entries, false)
+}
+
+// openContextMenuFull opens a context menu that renders at its full content
+// height with no scrollbar. It is for menus whose actions must all stay
+// visible at once, such as the per-tab context menu.
+func (w *Workbench) openContextMenuFull(x, y float32, entries []menuEntry) {
+	w.openContextMenuMode(x, y, entries, true)
+}
+
+func (w *Workbench) openContextMenuMode(x, y float32, entries []menuEntry, expand bool) {
 	if len(entries) == 0 {
 		return
 	}
@@ -163,6 +176,7 @@ func (w *Workbench) openContextMenu(x, y float32, entries []menuEntry) {
 	w.menu.passActivated = false
 	w.menu.id = ""
 	w.menu.ctx = true
+	w.menu.ctxExpand = expand
 	w.menu.x, w.menu.y = x, y
 	w.menu.entries = entries
 	w.menu.onClose = nil
@@ -196,6 +210,7 @@ func (w *Workbench) closePopupMenu() {
 	w.menu.passActivated = false
 	w.menu.id = ""
 	w.menu.ctx = false
+	w.menu.ctxExpand = false
 	w.menu.entries = nil
 	w.menu.onClose = nil
 	w.menu.subIdx = -1
@@ -266,7 +281,13 @@ func (w *Workbench) popupMenu(c *ui.Context, p *theme.Palette, trigger ui.Elemen
 // contextMenu attaches a custom-drawn context menu to el on right-click
 // (or Ctrl-click on macOS) and Shift+F10 / Menu key.
 func (w *Workbench) contextMenu(el ui.Element, build func() []menuEntry) {
-	w.contextMenuWith(el, nil, build)
+	w.contextMenuMode(el, nil, build, false)
+}
+
+// contextMenuFull attaches a context menu that renders fully expanded, with
+// every entry visible at once and no scrollbar (subject to the viewport cap).
+func (w *Workbench) contextMenuFull(el ui.Element, build func() []menuEntry) {
+	w.contextMenuMode(el, nil, build, true)
 }
 
 // contextMenuWith attaches a custom-drawn context menu to el and optionally
@@ -274,12 +295,16 @@ func (w *Workbench) contextMenu(el ui.Element, build func() []menuEntry) {
 // Committed bounds are read synchronously during the build pass so no
 // ui.Element or *ui.Context is retained by the input callback.
 func (w *Workbench) contextMenuWith(el ui.Element, onLeftDown func(), build func() []menuEntry) {
+	w.contextMenuMode(el, onLeftDown, build, false)
+}
+
+func (w *Workbench) contextMenuMode(el ui.Element, onLeftDown func(), build func() []menuEntry, expand bool) {
 	bounds := el.Bounds()
 	isDarwin := w.goos == "darwin"
 	el.HandleInput(func(ev ui.InputEvent) bool {
 		if ev.Kind == ui.InputPointerDown {
 			if ev.Button == 1 || (isDarwin && ev.Button == 0 && ev.Mods&ui.Ctrl != 0) {
-				w.openContextMenu(bounds.X+ev.X, bounds.Y+ev.Y, build())
+				w.openContextMenuMode(bounds.X+ev.X, bounds.Y+ev.Y, build(), expand)
 				return true
 			}
 			if ev.Button == 0 && onLeftDown != nil {
@@ -287,18 +312,22 @@ func (w *Workbench) contextMenuWith(el ui.Element, onLeftDown func(), build func
 			}
 		}
 		if ev.Kind == ui.InputKeyDown && (ev.Key == ui.KeyContextMenu || (ev.Key == ui.KeyF10 && ev.Mods == ui.Shift)) {
-			w.openKeyboardContextMenu(bounds, build())
+			w.openKeyboardContextMenuMode(bounds, build(), expand)
 			return true
 		}
 		return false
 	})
 	if el.Shortcut(ui.Shift, ui.KeyF10) || el.Shortcut(0, ui.KeyContextMenu) {
-		w.openKeyboardContextMenu(bounds, build())
+		w.openKeyboardContextMenuMode(bounds, build(), expand)
 	}
 }
 
 func (w *Workbench) openKeyboardContextMenu(bounds ui.Rect, entries []menuEntry) {
-	w.openContextMenu(bounds.X+min(bounds.W/2, theme.Space24), bounds.Y+bounds.H, entries)
+	w.openKeyboardContextMenuMode(bounds, entries, false)
+}
+
+func (w *Workbench) openKeyboardContextMenuMode(bounds ui.Rect, entries []menuEntry, expand bool) {
+	w.openContextMenuMode(bounds.X+min(bounds.W/2, theme.Space24), bounds.Y+bounds.H, entries, expand)
 }
 
 // contextMenuView renders the active window-level context menu overlay, if any.
@@ -315,6 +344,13 @@ func (w *Workbench) contextMenuView(c *ui.Context, p *theme.Palette) {
 		At:        ui.AnchorTopStart,
 		Self:      ui.AnchorTopStart,
 		MaxHeight: theme.MenuMaxHeight,
+	}
+	if w.menu.ctxExpand {
+		// Fully expanded menus size to their content so every entry (e.g.
+		// "Copy Path" / "Copy Relative Path" in the tab menu) stays visible
+		// without scrolling. effectiveMenuMaxHeight still clamps this to the
+		// viewport, so very tall menus degrade to scrolling on small windows.
+		opts.MaxHeight = menuContentHeight(w.menu.entries) + 2*theme.Space4 + 2*theme.Hairline
 	}
 	ui.Overlay(c, func() {
 		anchor := ui.Box(c.Key("ctx-menu-anchor")).Absolute().Left(w.menu.x).Top(w.menu.y).
