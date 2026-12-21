@@ -234,16 +234,24 @@ func launchOptions(version string) app.Options {
 	if proxyErr != nil {
 		log.Printf("load proxy settings: %v", proxyErr)
 	}
+	// File watching is opt-in in this fork. HUNCROW_FILE_WATCH=1 restores
+	// the upstream workspace, git directory, settings and theme watchers.
+	fileWatch := os.Getenv("HUNCROW_FILE_WATCH") == "1"
+	var watcher workspace.WatchFunc
+	if fileWatch {
+		watcher = watchFiles
+	}
 	return app.Options{
-		UserData: dataDir,
-		StateDir: stateDir(dataDir),
-		HomeDir:  homeDir(),
-		Environ:  os.Environ,
+		UserData:  dataDir,
+		StateDir:  stateDir(dataDir),
+		HomeDir:   homeDir(),
+		Environ:   os.Environ,
+		FileWatch: fileWatch,
 		LoginEnv: func(ctx context.Context) ([]string, error) {
 			return loginEnv.Resolve(ctx, 5*time.Second)
 		},
 		Trasher:           trasher{},
-		Watcher:           watchFiles,
+		Watcher:           watcher,
 		Proxy:             proxy,
 		AISecrets:         aiSecrets{mygo.Secrets},
 		SSHSecrets:        sshSecrets{mygo.Secrets},

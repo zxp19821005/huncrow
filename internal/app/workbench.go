@@ -67,6 +67,12 @@ type Options struct {
 	Trasher    workspace.Trasher
 	Quarantine recovery.QuarantineFunc
 	Watcher    workspace.WatchFunc
+	// FileWatch enables the opt-in inotify-based watchers. This fork keeps
+	// them off by default: a large workspace makes the recursive watcher
+	// register one inotify watch per directory (1500+ for a paru clone),
+	// and its event storms keep the GTK main thread busy. Set it together
+	// with Watcher to restore upstream behaviour.
+	FileWatch bool
 	// Proxy is the effective configuration shared by all workbench windows.
 	Proxy *netproxy.Service
 	// AISecrets stores custom AI provider API keys in the system credential store.
@@ -472,7 +478,9 @@ func (w *Workbench) Attach(win *mygo.Window) {
 	w.watchSettings()
 	w.reloadSnippets()
 	w.loadUserThemes()
-	w.watchThemes()
+	if w.opts.FileWatch {
+		w.watchThemes()
+	}
 	w.watchFileDrops(win)
 }
 
