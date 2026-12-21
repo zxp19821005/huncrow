@@ -21,6 +21,8 @@ func rasterMetadata(ext string, data []byte) (width, height int, animated bool) 
 		width, height = bmpDimensions(data)
 	case ".ico", ".cur":
 		width, height = icoDimensions(data)
+	case ".icns":
+		width, height = icnsDimensions(data)
 	default:
 		cfg, _, err := image.DecodeConfig(bytes.NewReader(data))
 		if err == nil && cfg.Width > 0 && cfg.Height > 0 {
@@ -131,4 +133,56 @@ func icoDimensions(data []byte) (int, int) {
 		height = 256
 	}
 	return width, height
+}
+
+// icnsDimensions returns the size of the largest icon entry in an ICNS file.
+// Every entry is a typed chunk whose type encodes its pixel size, so metadata
+// can be read without decoding pixels (modern entries often hold JPEG 2000,
+// which the standard library cannot decode).
+func icnsDimensions(data []byte) (int, int) {
+	const headerSize = 8
+	if len(data) < headerSize+8 || string(data[:4]) != "icns" {
+		return 0, 0
+	}
+	end := uint64(binary.BigEndian.Uint32(data[4:8]))
+	if end > uint64(len(data)) {
+		end = uint64(len(data))
+	}
+	best := 0
+	width, height := 0, 0
+	for off := uint64(headerSize); off+8 <= end; {
+		typ := string(data[off : off+4])
+		size := uint64(binary.BigEndian.Uint32(data[off+4 : off+8]))
+		if size < 8 || off+size > end {
+			break
+		}
+		if w, h := icnsChunkSize(typ); w > best {
+			best = w
+			width, height = w, h
+		}
+		off += size
+	}
+	return width, height
+}
+
+// icnsChunkSize maps an ICNS chunk type to its pixel dimensions. Types
+// without a fixed size (such as icnV) return zero.
+func icnsChunkSize(typ string) (int, int) {
+	switch typ {
+	case "icp4", "is32", "s8mk":
+		return 16, 16
+	case "icp5", "il32", "l8mk":
+		return 32, 32
+	case "icp6", "ic11":
+		return 64, 64
+	case "ic07", "ih32", "h8mk", "ic12":
+		return 128, 128
+	case "ic08":
+		return 256, 256
+	case "ic09", "it32", "t8mk", "ic13":
+		return 512, 512
+	case "ic10", "ic14":
+		return 1024, 1024
+	}
+	return 0, 0
 }

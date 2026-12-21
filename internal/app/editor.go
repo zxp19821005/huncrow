@@ -1082,7 +1082,11 @@ func (w *Workbench) openExternally(c *ui.Context, p *theme.Palette, t *docTab) {
 // it in another app.
 func (w *Workbench) imagePreview(c *ui.Context, p *theme.Palette, t *docTab) {
 	if t.img == nil && t.media.animation == nil {
-		notice(c, p, icons.Image, locales.NoticeImageTitle(), locales.NoticeImageHint(), func() {
+		hint := locales.NoticeImageHint()
+		if t.imgW > 0 && t.imgH > 0 {
+			hint = locales.ImageSize(t.imgW, t.imgH) + " · " + hint
+		}
+		notice(c, p, icons.Image, locales.NoticeImageTitle(), hint, func() {
 			w.openExternally(c, p, t)
 		})
 		return
