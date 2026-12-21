@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"math"
 	"slices"
 	"strings"
 )
@@ -78,11 +79,14 @@ func syntaxBindings(s *Syntax) []syntaxBinding {
 func applySyntaxColors(s *Syntax, tokens []textMateRule, semantic semanticRules) {
 	bindings := syntaxBindings(s)
 	scores := make([]int, len(bindings))
+	for i := range scores {
+		scores[i] = math.MinInt
+	}
 	for _, rule := range tokens {
 		applyTextMateRule(bindings, scores, rule)
 	}
 	for i, field := range bindings {
-		if scores[i] == 0 {
+		if scores[i] == math.MinInt {
 			if color, ok := semanticMatch(semantic, field.semanticTypes); ok {
 				*field.field = color
 			}
@@ -98,7 +102,11 @@ func applyTextMateRule(bindings []syntaxBinding, scores []int, rule textMateRule
 	for _, group := range rule.Scope {
 		for selector := range strings.SplitSeq(group, ",") {
 			index, score := textMateMatch(bindings, selector)
-			if index >= 0 && score >= scores[index] {
+			// A higher score means a more general rule: the canonical scope
+			// of a bucket beats language- or syntax-specific sub-scopes. On a
+			// tie the first rule wins, so a later, equally broad rule cannot
+			// repaint an earlier one (e.g. "string" before "string.regexp").
+			if index >= 0 && score > scores[index] {
 				*bindings[index].field = color
 				scores[index] = score
 			}
@@ -106,7 +114,16 @@ func applyTextMateRule(bindings []syntaxBinding, scores []int, rule textMateRule
 	}
 }
 
-func textMateMatch(bindings []syntaxBinding, selector string) (index, specificity int) {
+// textMateMatch reports the bucket a selector belongs to and the priority of
+// its color for that bucket. The bucket is the one with the longest matching
+// binding scope.
+//
+// A bucket holds a single global color, so its canonical scope must win over
+// every sub-scope, whatever language prefix they carry: "string" stays green
+// rather than taking the blue of a markdown link title or the red of a JSON
+// object key. A sub-scope only supplies the color when the theme has no rule
+// for the canonical scope, in which case the least specific sub-scope wins.
+func textMateMatch(bindings []syntaxBinding, selector string) (index, priority int) {
 	// In the app's global buckets, the last positive scope represents the
 	// token. Surrounding language scopes and exclusions cannot be retained.
 	positive, _, _ := strings.Cut(selector, " -")
@@ -115,15 +132,25 @@ func textMateMatch(bindings []syntaxBinding, selector string) (index, specificit
 		return -1, 0
 	}
 	scope := strings.TrimPrefix(strings.TrimPrefix(terms[len(terms)-1], "L:"), "R:")
-	index, longest := -1, 0
+	index, longest, matched := -1, 0, ""
 	for i, field := range bindings {
 		for _, prefix := range field.scopes {
 			if len(prefix) > longest && (scope == prefix || strings.HasPrefix(scope, prefix+".")) {
-				index, longest = i, len(prefix)
+				index, longest, matched = i, len(prefix), prefix
 			}
 		}
 	}
-	return index, strings.Count(scope, ".") + 1
+	if index < 0 {
+		return -1, 0
+	}
+	if scope == matched {
+		// Canonical scope of the bucket: highest priority.
+		return index, 1000
+	}
+	// Sub-scope: fewer added segments rank higher. Prefixing scopes such as
+	// "source.json ... > string.quoted.json" are just deep sub-scopes here.
+	extra := strings.Count(scope, ".") - strings.Count(matched, ".")
+	return index, 500 - extra
 }
 
 func semanticMatch(rules semanticRules, types []string) (Color, bool) {

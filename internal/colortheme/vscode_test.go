@@ -93,7 +93,9 @@ func TestVSCodeMergesIncludesAndSyntax(t *testing.T) {
 		"hover": {s.Hover, "#11223300"}, "guide": {s.Guide, "#11223344"},
 		"line": {s.Line, "#22334455"}, "select": {s.Select, "#01020304"},
 		"ansi.1": {s.ANSI[1], "#123456"}, "ansi.14": {s.ANSI[14], "#abcdef40"},
-		"keyword": {s.Syntax.Keyword, "#333333"}, "type": {s.Syntax.Type, "#444444"},
+		// The canonical "keyword" scope sets the global bucket, so the
+		// language-specific "source.go keyword.control.loop" does not.
+		"keyword": {s.Syntax.Keyword, "#ff0000"}, "type": {s.Syntax.Type, "#444444"},
 		"string": {s.Syntax.String, "#444444"}, "number": {s.Syntax.Number, "#444444"},
 		"punct": {s.Syntax.Punct, "#555555"}, "function": {s.Syntax.Function, "#777777"},
 		"comment": {s.Syntax.Comment, "#888888"}, "field": {s.Syntax.Field, "#999999"},
