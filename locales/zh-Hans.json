@@ -460,6 +460,8 @@
   "settingTerminalCursorColorHint": "终端光标的颜色，十六进制色值；留空则跟随主题强调色。",
   "settingTerminalCopyOnSelect": "选中即复制",
   "settingTerminalCopyOnSelectHint": "在终端中用鼠标选中的内容，在松开鼠标时即复制到剪贴板。",
+  "settingTerminalCloseOnExit": "退出即关闭",
+  "settingTerminalCloseOnExitHint": "终端中的 shell 退出后自动关闭该会话，无需再按任意键。",
   "settingEditorCursorColor": "光标颜色",
   "settingEditorCursorColorHint": "编辑器光标的颜色，十六进制色值；留空则跟随主题强调色。",
   "settingColorFollowTheme": "跟随主题",

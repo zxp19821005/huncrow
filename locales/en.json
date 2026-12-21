@@ -2130,6 +2130,14 @@
   "@settingTerminalCopyOnSelectHint": {
     "description": "Explains that a selection in the terminal is copied to the clipboard as it ends."
   },
+  "settingTerminalCloseOnExit": "Close on Exit",
+  "@settingTerminalCloseOnExit": {
+    "description": "The name of the terminal close on exit setting."
+  },
+  "settingTerminalCloseOnExitHint": "Closes the terminal session as soon as its shell exits, instead of waiting for a key.",
+  "@settingTerminalCloseOnExitHint": {
+    "description": "Explains that a terminal closes automatically when its shell exits."
+  },
   "settingEditorCursorColor": "Cursor Color",
   "@settingEditorCursorColor": {
     "description": "The name of the editor cursor color setting."

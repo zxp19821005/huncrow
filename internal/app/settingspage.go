@@ -227,7 +227,8 @@ var settingTexts = map[string][2]func() string{
 	"terminal.cursorStyle":          {locales.SettingTerminalCursorStyle, locales.SettingTerminalCursorStyleHint},
 	"terminal.cursorBlink":          {locales.SettingTerminalCursorBlink, locales.SettingTerminalCursorBlinkHint},
 	"terminal.cursorColor":          {locales.SettingTerminalCursorColor, locales.SettingTerminalCursorColorHint},
-	"terminal.copyOnSelect":          {locales.SettingTerminalCopyOnSelect, locales.SettingTerminalCopyOnSelectHint},
+	"terminal.copyOnSelect":         {locales.SettingTerminalCopyOnSelect, locales.SettingTerminalCopyOnSelectHint},
+	"terminal.closeOnExit":          {locales.SettingTerminalCloseOnExit, locales.SettingTerminalCloseOnExitHint},
 	"editor.cursorColor":            {locales.SettingEditorCursorColor, locales.SettingEditorCursorColorHint},
 	"network.proxy":                 {locales.SettingNetworkProxy, locales.SettingNetworkProxyHint},
 	"lsp.servers":                   {locales.SettingLspServers, locales.SettingLspServersHint},
@@ -1420,6 +1421,8 @@ func boolSetting(s *settings.Settings, key string) *bool {
 		return &s.TerminalCursorBlink
 	case "terminal.copyOnSelect":
 		return &s.TerminalCopyOnSelect
+	case "terminal.closeOnExit":
+		return &s.TerminalCloseOnExit
 	case "markdown.openOutlineByDefault":
 		return &s.MarkdownOpenOutline
 	case "files.trimTrailingWhitespace":

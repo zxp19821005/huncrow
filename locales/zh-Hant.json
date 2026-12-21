@@ -460,6 +460,8 @@
   "settingTerminalCursorColorHint": "終端游標的顏色，十六進位色碼；留空則跟隨主題強調色。",
   "settingTerminalCopyOnSelect": "選取即複製",
   "settingTerminalCopyOnSelectHint": "在終端中用滑鼠選取的內容，在放開滑鼠時即複製到剪貼簿。",
+  "settingTerminalCloseOnExit": "結束即關閉",
+  "settingTerminalCloseOnExitHint": "終端中的 shell 結束後自動關閉該工作階段，無需再按任意鍵。",
   "settingEditorCursorColor": "游標顏色",
   "settingEditorCursorColorHint": "編輯器游標的顏色，十六進位色碼；留空則跟隨主題強調色。",
   "settingColorFollowTheme": "跟隨主題",

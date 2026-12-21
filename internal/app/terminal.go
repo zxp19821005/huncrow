@@ -1210,17 +1210,22 @@ func envEntryKey(entry string, windows bool) (raw, norm string) {
 	return raw, raw
 }
 
-// termExited marks s's program ended: the capsule grays, and the
-// terminal says so and that a key closes it.
+// termExited marks s's program ended. By default the session closes right
+// away; when terminal.closeOnExit is off, the capsule grays and the terminal
+// says that a key closes it.
 func (w *Workbench) termExited(s *termSession, code int) {
 	if s.closed || s.exited {
 		return
 	}
 	s.exited, s.code = true, code
+	w.logf(outputApp, code != 0, locales.OutputTerminalExited(s.label(), strconv.Itoa(code)))
+	if w.set.TerminalCloseOnExit {
+		w.closeSession(s.id)
+		return
+	}
 	if s.term != nil {
 		s.term.Feed([]byte("\r\n\x1b[0;2m" + locales.TerminalExited(strconv.Itoa(code)) + "\x1b[0m"))
 	}
-	w.logf(outputApp, code != 0, locales.OutputTerminalExited(s.label(), strconv.Itoa(code)))
 }
 
 // termKey sees a key press of s's terminal before the terminal on the main

@@ -174,14 +174,17 @@ type Settings struct {
 	// TerminalCopyOnSelect copies what the pointer selects in the
 	// terminal to the clipboard as the selection ends.
 	TerminalCopyOnSelect bool
-	Proxy                    ProxyConfig
-	LSPServers               map[string]LSPServer
-	LSPEnabled               bool
-	AIEnabled                bool
-	AIDefaultAgent           string
-	AIAgents                 map[string]AIAgent
-	UpdateAutoCheck          bool
-	UpdateCheckInterval      string
+	// TerminalCloseOnExit closes a terminal session as soon as its shell
+	// exits instead of waiting for a key.
+	TerminalCloseOnExit bool
+	Proxy               ProxyConfig
+	LSPServers          map[string]LSPServer
+	LSPEnabled          bool
+	AIEnabled           bool
+	AIDefaultAgent      string
+	AIAgents            map[string]AIAgent
+	UpdateAutoCheck     bool
+	UpdateCheckInterval string
 
 	GitRepositoryScanMaxDepth int
 	GitDetectSubmodules       bool
@@ -258,6 +261,7 @@ func Defaults() Settings {
 		TerminalCursorStyle:      "underline",
 		TerminalCursorBlink:      true,
 		TerminalCopyOnSelect:     true,
+		TerminalCloseOnExit:      true,
 		Proxy:                    defaultProxy(),
 		LSPServers:               map[string]LSPServer{},
 		LSPEnabled:               true,

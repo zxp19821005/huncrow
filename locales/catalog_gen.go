@@ -6738,6 +6738,36 @@ func (msgs Messages) SettingTerminalCopyOnSelectHint() string {
 	return Catalog.Format(msgs.locale, "settingTerminalCopyOnSelectHint", nil)
 }
 
+// SettingTerminalCloseOnExit says "Close on Exit"
+// in the language the app shows.
+//
+// The name of the terminal close on exit setting.
+func SettingTerminalCloseOnExit() string { return In(i18n.Locale()).SettingTerminalCloseOnExit() }
+
+// SettingTerminalCloseOnExit says "Close on Exit"
+// in the language of msgs.
+//
+// The name of the terminal close on exit setting.
+func (msgs Messages) SettingTerminalCloseOnExit() string {
+	return Catalog.Format(msgs.locale, "settingTerminalCloseOnExit", nil)
+}
+
+// SettingTerminalCloseOnExitHint says "Closes the terminal session as soon as its shell exits, instead of waiting for a key."
+// in the language the app shows.
+//
+// Explains that a terminal closes automatically when its shell exits.
+func SettingTerminalCloseOnExitHint() string {
+	return In(i18n.Locale()).SettingTerminalCloseOnExitHint()
+}
+
+// SettingTerminalCloseOnExitHint says "Closes the terminal session as soon as its shell exits, instead of waiting for a key."
+// in the language of msgs.
+//
+// Explains that a terminal closes automatically when its shell exits.
+func (msgs Messages) SettingTerminalCloseOnExitHint() string {
+	return Catalog.Format(msgs.locale, "settingTerminalCloseOnExitHint", nil)
+}
+
 // SettingEditorCursorColor says "Cursor Color"
 // in the language the app shows.
 //

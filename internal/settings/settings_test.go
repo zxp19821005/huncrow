@@ -34,7 +34,7 @@ func TestDefaultsAndKeys(t *testing.T) {
 		`git.commitSign=false`, `git.blameInline=true`, `git.stageCheckboxes=false`, `git.hostingKind={}`,
 		`git.commitMessagePrompt=""`, `git.commitMessageIncludeHistory=true`, `terminal.shell=""`,
 		`terminal.fontSize=13`, `terminal.env={}`,
-		`terminal.cursorStyle="underline"`, `terminal.cursorBlink=true`, `terminal.cursorColor=""`, `terminal.copyOnSelect=true`,
+		`terminal.cursorStyle="underline"`, `terminal.cursorBlink=true`, `terminal.cursorColor=""`, `terminal.copyOnSelect=true`, `terminal.closeOnExit=true`,
 		`network.proxy={"mode":"system","host":"127.0.0.1","port":7894,"auth":false,"username":"","noProxy":["localhost","127.0.0.1","::1"],"testURL":"https://github.com","terminal":false}`,
 		`lsp.servers={}`, `lsp.enabled=true`,
 		`ai.enabled=true`, `ai.includeEditorContext=true`, `ai.defaultAgent=""`, `ai.agents={}`,

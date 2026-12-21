@@ -121,6 +121,7 @@ var fields = [...]settingField{
 	field("terminal.cursorBlink", func(s *Settings) *bool { return &s.TerminalCursorBlink }, nil),
 	field("terminal.cursorColor", func(s *Settings) *string { return &s.TerminalCursorColor }, validateTerminalCursorColor),
 	field("terminal.copyOnSelect", func(s *Settings) *bool { return &s.TerminalCopyOnSelect }, nil),
+	field("terminal.closeOnExit", func(s *Settings) *bool { return &s.TerminalCloseOnExit }, nil),
 	{
 		key: proxyKey,
 		decode: func(s *Settings, raw []byte) error {
