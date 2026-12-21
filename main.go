@@ -85,6 +85,7 @@ func main() {
 		return
 	}
 	startProfiling()
+	startPerfDiag()
 	version, err := appVersion()
 	if err != nil {
 		log.Fatal(err)

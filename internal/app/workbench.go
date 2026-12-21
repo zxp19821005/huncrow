@@ -605,6 +605,11 @@ func (w *Workbench) rootFocusWithin(c *ui.Context) bool {
 
 // View builds the window's content.
 func (w *Workbench) View(c *ui.Context) {
+	perf := perfDiagState.Load()
+	var frameStart, syncStart time.Time
+	if perf != nil {
+		frameStart = time.Now()
+	}
 	c.SetZoom(w.zoomFactor())
 	p := w.applyTheme(c)
 	w.minimapPreview = nil
@@ -681,12 +686,18 @@ func (w *Workbench) View(c *ui.Context) {
 	w.finishAIHistoryPanel(c, hadContextMenu)
 	w.onboardingView(c, p)
 	w.vsCodeImportDialog(c, p)
+	if perf != nil {
+		syncStart = time.Now()
+	}
 	w.syncOpenDocuments()
 	w.syncFileWatches()
 	w.syncVimFocus(c)
 	w.syncDrafts()
 	w.syncAutoSave(c)
 	w.syncSessionFrame()
+	if perf != nil {
+		perf.record(frameStart, syncStart, w)
+	}
 }
 
 // toastActionTime is how long a toast with an action shows, as MyGo's
@@ -718,6 +729,7 @@ func (w *Workbench) update(fn func()) {
 // updateLive drops results for closed windows. Jobs owning native or file
 // resources use update and release those resources in their own completion.
 func (w *Workbench) updateLive(fn func()) {
+	noteUpdateLive()
 	w.update(func() {
 		if !w.shutDown {
 			fn()
