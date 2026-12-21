@@ -243,12 +243,11 @@ func launchOptions(version string) app.Options {
 		watcher = watchFiles
 	}
 	return app.Options{
-		UserData:         dataDir,
-		StateDir:         stateDir(dataDir),
-		HomeDir:          homeDir(),
-		Environ:          os.Environ,
-		WatchAuxiliary:   fileWatch && os.Getenv("HUNCROW_WATCH_AUX") == "1",
-		ContinuousFrames: os.Getenv("HUNCROW_NO_CONTINUOUS_FRAMES") != "1",
+		UserData:       dataDir,
+		StateDir:       stateDir(dataDir),
+		HomeDir:        homeDir(),
+		Environ:        os.Environ,
+		WatchAuxiliary: fileWatch && os.Getenv("HUNCROW_WATCH_AUX") == "1",
 		LoginEnv: func(ctx context.Context) ([]string, error) {
 			return loginEnv.Resolve(ctx, 5*time.Second)
 		},

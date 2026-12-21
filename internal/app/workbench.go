@@ -71,12 +71,6 @@ type Options struct {
 	// watchers. The workspace tree watcher is always on (see Watcher); these
 	// two are opt-in and default off in this fork.
 	WatchAuxiliary bool
-	// ContinuousFrames keeps mygo's frame clock running at the display rate.
-	// Without it, frames only come when something asks (input events, the
-	// editor's 500 ms caret blink via After), and on X11 the idle GTK frame
-	// clock wakes 100-200 ms late, which shows up as input lag. Off with
-	// HUNCROW_NO_CONTINUOUS_FRAMES=1.
-	ContinuousFrames bool
 	// Proxy is the effective configuration shared by all workbench windows.
 	Proxy *netproxy.Service
 	// AISecrets stores custom AI provider API keys in the system credential store.
@@ -617,13 +611,6 @@ func (w *Workbench) rootFocusWithin(c *ui.Context) bool {
 
 // View builds the window's content.
 func (w *Workbench) View(c *ui.Context) {
-	// Ask for the next frame every refresh so the GTK frame clock never
-	// falls into its idle wake-up path (see Options.ContinuousFrames).
-	// After uses mygo's own frame timer rather than AnimationFrame, so a
-	// frame with nothing to show is not forced to rebuild the view.
-	if w.opts.ContinuousFrames {
-		c.After(16 * time.Millisecond)
-	}
 	perf := perfDiagState.Load()
 	var frameStart, syncStart time.Time
 	if perf != nil {
