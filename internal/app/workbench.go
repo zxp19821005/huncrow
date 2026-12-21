@@ -216,6 +216,7 @@ type Workbench struct {
 	restoreRecent            bool
 	sessionReady             bool
 	lastSession              session.State
+	lastSessionSync          time.Time
 	recentFolders            []session.RecentEntry
 	recentGen                uint64
 	recentFiles              []session.RecentFileEntry
@@ -685,7 +686,7 @@ func (w *Workbench) View(c *ui.Context) {
 	w.syncVimFocus(c)
 	w.syncDrafts()
 	w.syncAutoSave(c)
-	w.syncSession()
+	w.syncSessionFrame()
 }
 
 // toastActionTime is how long a toast with an action shows, as MyGo's

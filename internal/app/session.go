@@ -6,6 +6,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
@@ -249,17 +250,40 @@ func hasSavedSession(st session.State) bool {
 		st.Split
 }
 
-// syncSession detects workspace state changes at the end of a frame and
-// schedules a debounced write via session.Saver.
+// sessionSyncFrameInterval bounds how often the render loop rebuilds the
+// session snapshot. Building it walks every expanded tree directory and does
+// path Clean/Within/Rel work per entry; with large workspaces that is costly
+// enough to burn a core when done on every frame. The saver already debounces
+// writes by a second, so sampling a few times per second loses nothing.
+const sessionSyncFrameInterval = 250 * time.Millisecond
+
+// syncSession detects workspace state changes and schedules a debounced write
+// via session.Saver. Discrete events (workspace load, settings apply, flush,
+// shutdown) call this directly so they are never delayed.
 func (w *Workbench) syncSession() {
 	if w.ws == nil || !w.sessionReady || w.saver == nil {
 		return
 	}
+	w.lastSessionSync = time.Now()
 	st := w.sessionState()
 	if !sessionEqual(st, w.lastSession) {
 		w.lastSession = st
 		w.saver.Update(st)
 	}
+}
+
+// syncSessionFrame is the render-loop variant of syncSession. It throttles the
+// snapshot rebuild to sessionSyncFrameInterval; state changes are still picked
+// up promptly (the saver debounces by a second) and flush/shutdown use the
+// unthrottled syncSession so no state is ever lost.
+func (w *Workbench) syncSessionFrame() {
+	if w.ws == nil || !w.sessionReady || w.saver == nil {
+		return
+	}
+	if now := time.Now(); now.Sub(w.lastSessionSync) < sessionSyncFrameInterval {
+		return
+	}
+	w.syncSession()
 }
 
 // flushSession immediately persists the latest workspace snapshot.
