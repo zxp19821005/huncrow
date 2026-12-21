@@ -80,6 +80,16 @@ var defaultWorkspaceWatchExclude = []string{
 	// build caches (~1300 directories here). Watching them registered one
 	// inotify descriptor per directory with no benefit to the file tree.
 	".home/",
+	// Generic toolchain/cache directory names, not tied to makepkg. A pattern
+	// without a slash matches that directory name at any depth and excludes
+	// the whole subtree, so one entry covers every package that unpacks a
+	// Node/Go/Rust toolchain or a bare Git object store. "objects/" also
+	// covers <name>.git/objects, which the built-in .git/objects rule misses.
+	".nvm/",
+	".npm/",
+	".cargo/",
+	"go-build/",
+	"objects/",
 }
 
 type folderResult struct {

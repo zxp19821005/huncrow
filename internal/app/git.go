@@ -893,13 +893,21 @@ func (w *Workbench) applyStatus(rs *repoState, res statusResult) {
 		rs.conflictUnavailable = nil
 	}
 	changedFiles := !slices.Equal(rs.status.Files, res.st.Files)
+	// The scheduler refreshes status every time the workspace goes quiet, but
+	// most refreshes report an unchanged file list. Rebuilding the per-repo
+	// index and the merged tree marks walks every changed file's ancestors,
+	// so gate it on the data those structures are derived from. rs.loaded is
+	// read before the assignment below to force the first build.
+	rebuildMarks := !rs.loaded || changedFiles || !slices.Equal(rs.status.Ignored, res.st.Ignored)
 	rs.status, rs.loaded, rs.rebaseOnto = res.st, true, res.rebaseOnto
 	if res.rebaseRefsErr != nil && !errors.Is(res.rebaseRefsErr, context.Canceled) {
 		w.logf(outputGit, true, locales.OutputGitCommandFailed("for-each-ref", gitMessage(res.rebaseRefsErr)))
 	}
 	rs.last, rs.hasLast = res.last, res.lastErr == nil
-	rs.indexStatusData()
-	g.rebuildTreeMarks()
+	if rebuildMarks {
+		rs.indexStatusData()
+		g.rebuildTreeMarks()
+	}
 	w.recomputeBranchSync()
 	for rel := range rs.conflictUnavailable {
 		if !rs.byRel[rel].Conflict {
