@@ -618,7 +618,7 @@ func (w *Workbench) closeRepo() {
 // the refs, packed-refs, and info/exclude of the shared one (CommonDir), which
 // differ in a linked worktree.
 func (w *Workbench) watchGitDir(rs *repoState) {
-	if rs == nil || rs.repo == nil || rs.sched == nil || rs.repo.GitDir() == "" {
+	if rs == nil || rs.repo == nil || rs.sched == nil || rs.repo.GitDir() == "" || !w.opts.WatchAuxiliary {
 		return
 	}
 	if rs.repo.IsRemote() {

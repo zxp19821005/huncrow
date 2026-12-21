@@ -234,19 +234,20 @@ func launchOptions(version string) app.Options {
 	if proxyErr != nil {
 		log.Printf("load proxy settings: %v", proxyErr)
 	}
-	// File watching is opt-in in this fork. HUNCROW_FILE_WATCH=1 restores
-	// the upstream workspace, git directory, settings and theme watchers.
-	fileWatch := os.Getenv("HUNCROW_FILE_WATCH") == "1"
+	// The workspace tree watcher stays on so external edits refresh the
+	// file tree. HUNCROW_NO_FILE_WATCH=1 disables every watcher, while
+	// HUNCROW_WATCH_AUX=1 adds back the git-directory and theme watchers.
+	fileWatch := os.Getenv("HUNCROW_NO_FILE_WATCH") != "1"
 	var watcher workspace.WatchFunc
 	if fileWatch {
 		watcher = watchFiles
 	}
 	return app.Options{
-		UserData:  dataDir,
-		StateDir:  stateDir(dataDir),
-		HomeDir:   homeDir(),
-		Environ:   os.Environ,
-		FileWatch: fileWatch,
+		UserData:       dataDir,
+		StateDir:       stateDir(dataDir),
+		HomeDir:        homeDir(),
+		Environ:        os.Environ,
+		WatchAuxiliary: fileWatch && os.Getenv("HUNCROW_WATCH_AUX") == "1",
 		LoginEnv: func(ctx context.Context) ([]string, error) {
 			return loginEnv.Resolve(ctx, 5*time.Second)
 		},

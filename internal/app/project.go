@@ -76,6 +76,10 @@ var defaultWorkspaceWatchExclude = []string{
 	"vendor/",
 	".cache/",
 	".turbo/",
+	// makepkg's private HOME inside a paru clone holds the Go module and
+	// build caches (~1300 directories here). Watching them registered one
+	// inotify descriptor per directory with no benefit to the file tree.
+	".home/",
 }
 
 type folderResult struct {
