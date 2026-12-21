@@ -844,11 +844,36 @@ func mergeDirMark(old markKind, hasOld bool, next markKind) markKind {
 	}
 }
 
+// strictDescendant reports whether p is lexically below root, given that both
+// are already Clean-ed under style. prefix is root plus a separator (or root
+// itself when it already ends with one).
+func strictDescendant(style fsutil.PathStyle, p, prefix string) bool {
+	if len(p) <= len(prefix) {
+		return false
+	}
+	if style.CaseSensitive() {
+		return strings.HasPrefix(p, prefix)
+	}
+	return strings.EqualFold(p[:len(prefix)], prefix)
+}
+
 func bubbleDirMarkWithStyle(style fsutil.PathStyle, dirs map[string]markKind, startDir, wsRoot string, kind markKind) {
 	if wsRoot == "" || kind == markNone {
 		return
 	}
-	for d := startDir; insideWithStyle(style, d, wsRoot) && !style.Equal(d, wsRoot); {
+	root := style.Clean(wsRoot)
+	sep := string(style.Separator())
+	prefix := root + sep
+	if strings.HasSuffix(root, sep) {
+		prefix = root
+	}
+	// Every d comes from style.Dir on a Clean-ed absolute path, so a single
+	// separator-aware prefix check is equivalent to the old
+	// Within(wsRoot, d) && !Equal(d, wsRoot) pair. The old check called
+	// Within once per ancestor, and Within itself walked back up to wsRoot
+	// doing Clean/Equal at every level, making this O(depth^2) per changed
+	// file. This is the hot path when Git status refreshes during editing.
+	for d := style.Clean(startDir); strictDescendant(style, d, prefix); {
 		old, ok := dirs[d]
 		dirs[d] = mergeDirMark(old, ok, kind)
 		parent := style.Dir(d)
