@@ -1163,6 +1163,13 @@ func (w *Workbench) treeRootMenuEntries(root string) []menuEntry {
 			Label: locales.ActionNewFolder(),
 			Do:    func() { w.startCreateAt(root, true) },
 		},
+		{Sep: true},
+		{
+			Icon:     icons.Refresh,
+			Label:    locales.ActionTreeRefresh(),
+			Shortcut: w.shortcut(actionTreeRefresh).Text,
+			Do:       w.refreshFileTree,
+		},
 	}
 	if w.isRemote() {
 		entries = append(entries, menuEntry{

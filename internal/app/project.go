@@ -90,6 +90,11 @@ var defaultWorkspaceWatchExclude = []string{
 	".cargo/",
 	"go-build/",
 	"objects/",
+	// VSCode-style defaults (files.watcherExclude): dependency trees that
+	// every JS/TS project unpacks, and the VCS metadata that a recursive
+	// watcher gains nothing from.
+	"node_modules/",
+	".svn/",
 }
 
 type folderResult struct {
